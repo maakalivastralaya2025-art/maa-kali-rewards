@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maa Kali Vastralaya - Review</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 18px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: linear-gradient(160deg, #24060b 0%, #4b0c15 55%, #2a070d 100%);
+      color: #222;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Full uncropped GIF showcase - no customer controls */
+    .gif-stage {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(240, 180, 41, 0.72);
+      background: #1a0407;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      user-select: none;
+    }
+
+    .gif-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: contain;
+      background: #1a0407;
+      pointer-events: none;
+    }
+
+    .gif-fallback {
+      display: none;
+      padding: 18px 14px;
+      text-align: center;
+      color: #ffe3a3;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .gif-caption {
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffe3a3;
+      background: rgba(34, 5, 9, 0.95);
+      text-align: center;
+    }
+
+    /* Rating & Review Card */
+    .card {
+      background: #fffcf7;
+      width: 100%;
+      padding: 22px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(240, 180, 41, 0.55);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+      text-align: center;
+    }
+
+    h2 { color: #800000; margin: 0 0 4px; font-size: 24px; }
+    .sub { color: #555; font-size: 13.5px; margin-bottom: 16px; }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      font-size: 40px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .star { color: #c9c2ba; transition: transform 0.15s, color 0.15s; user-select: none; }
+    .star.active { color: #e5a916; transform: scale(1.08); }
+
+    .label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+      text-align: left;
+      margin: 10px 0 8px;
+      display: none;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .review-card {
+      border: 1.5px solid #e6d5c3;
+      background: #fffaf5;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #222;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .review-card:hover, .review-card.selected {
+      border-color: #800000;
+      background: #ffe9e9;
+      box-shadow: 0 0 0 2px rgba(128, 0, 0, 0.14);
+    }
+
+    .action-btn {
+      display: none;
+      width: 100%;
+      margin-top: 15px;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #800000, #a81c2e);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      display: none;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #157347;
+      font-weight: 600;
+    }
+
+    .manual-box {
+      display: none;
+      margin-top: 12px;
+      text-align: left;
+      background: #fff4e5;
+      border: 1px solid #e0a96d;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #333;
+    }
+
+    @media (min-width: 900px) {
+      body { align-items: center; }
+      .app-shell {
+        max-width: 920px;
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: 22px;
+        align-items: start;
+      }
+      .gif-stage { position: sticky; top: 20px; }
+      .gif-stage img { max-height: 620px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <section class="gif-stage" aria-label="Maa Kali Vastralaya showcase">
+    <img
+      id="shopGif"
+      src="./family-shopping.gif"
+      alt="Maa Kali Vastralaya family shopping"
+      onerror="this.style.display='none'; document.getElementById('gifFallback').style.display='block';"
+    >
+    <div class="gif-fallback" id="gifFallback">Maa Kali Vastralaya • Welcome</div>
+    <div class="gif-caption">Maa Kali Vastralaya • Duddhi, Sonbhadra</div>
+  </section>
+
+  <main class="card">
+    <h2>Maa Kali Vastralaya</h2>
+    <div class="sub">Duddhi, Sonbhadra • Star chunein aur review select karein</div>
+
+    <div class="stars" id="stars">
+      <span class="star" data-value="1">★</span>
+      <span class="star" data-value="2">★</span>
+      <span class="star" data-value="3">★</span>
+      <span class="star" data-value="4">★</span>
+      <span class="star" data-value="5">★</span>
+    </div>
+
+    <div class="label" id="listLabel"></div>
+    <div class="review-list" id="reviewList"></div>
+
+    <div class="toast" id="toast">Review copied. Opening Google Review...</div>
+    <button class="action-btn" id="actionBtn" onclick="proceedAction()"></button>
+    <div class="manual-box" id="manualCopyBox"></div>
+  </main>
+</div>
+
+<script>
+  const GOOGLE_REVIEW_LINK = "https://g.page/r/CeavbveqYwASECk/review";
+  const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+  const REVIEWS_BY_STAR = {
+    5: [
+      "Maa Kali Vastralaya Duddhi ki sabse best clothing shop hai. Sarees, ladies suits aur co-ord sets ki quality zabardast hai.",
+      "Bahut hi badhiya collection aur sahi price! Family shopping ke liye Maa Kali Vastralaya sabse achhi jagah hai.",
+      "Winter wear aur ethnic wear ki latest variety mili. Staff ka vyavhar bhi bahut achha tha."
+    ],
+    4: [
+      "Collection aur fabric quality achhi hai, prices bhi reasonable hain. Duddhi mein dobara zaroor aayenge.",
+      "Ladies suits aur daily wear mein kaafi options mile. Overall shopping experience achha raha."
+    ],
+    3: [
+      "Kapdon ki quality thik hai, par kuch designs aur sizes mein thoda aur variety honi chahiye.",
+      "Service thik thi, billing aur trial mein thoda aur fast improvement ho sakta hai."
+    ],
+    2: [
+      "Aaj jo design chahiye tha wo stock mein nahi tha, isliye experience average raha.",
+      "Rate aur selection mein thoda aur sudhar ki zaroorat hai."
+    ],
+    1: [
+      "Aaj ka shopping experience achha nahi raha, shop owner ko is par dhyan dena chahiye.",
+      "Service aur product availability se santusht nahi hoon."
+    ]
+  };
+
+  let currentRating = null;
+  let selectedText = "";
+
+  const stars = document.querySelectorAll(".star");
+  const reviewList = document.getElementById("reviewList");
+  const listLabel = document.getElementById("listLabel");
+  const actionBtn = document.getElementById("actionBtn");
+  const toast = document.getElementById("toast");
+  const manualCopyBox = document.getElementById("manualCopyBox");
+
+  stars.forEach(star => {
+    star.addEventListener("click", () => {
+      currentRating = Number(star.dataset.value);
+      selectedText = "";
+      toast.style.display = "none";
+      manualCopyBox.style.display = "none";
+      actionBtn.style.display = "none";
+      stars.forEach(s => s.classList.toggle("active", Number(s.dataset.value) <= currentRating));
+      renderReviews(currentRating);
+    });
+  });
+
+  function renderReviews(rating) {
+    listLabel.style.display = "block";
+    listLabel.textContent = rating >= 4
+      ? `${rating}-Star review par click karke select karein:`
+      : `${rating}-Star feedback select karein (private bhejne ke liye):`;
+
+    reviewList.innerHTML = "";
+    REVIEWS_BY_STAR[rating].forEach(text => {
+      const div = document.createElement("div");
+      div.className = "review-card";
+      div.textContent = text;
+      div.addEventListener("click", () => {
+        document.querySelectorAll(".review-card").forEach(c => c.classList.remove("selected"));
+        div.classList.add("selected");
+        selectedText = text;
+        manualCopyBox.style.display = "none";
+        actionBtn.style.display = "block";
+        actionBtn.textContent = rating >= 4
+          ? "Continue to Google Review"
+          : "Share Private Feedback";
+      });
+      reviewList.appendChild(div);
+    });
+  }
+
+  function copyText(text) {
+    if (fallbackCopy(text)) return Promise.resolve(true);
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
+    }
+    return Promise.resolve(false);
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function proceedAction() {
+    if (!selectedText || !currentRating) return;
+
+    if (currentRating >= 4) {
+      copyText(selectedText).then((copied) => {
+        toast.style.display = "block";
+        if (!copied) {
+          manualCopyBox.style.display = "block";
+          manualCopyBox.innerHTML = `<strong>Auto-copy block hua.</strong> Google par paste karne ke liye yeh line copy karein:<br><br>${selectedText}`;
+        }
+        setTimeout(() => {
+          window.location.assign(GOOGLE_REVIEW_LINK);
+        }, copied ? 600 : 1800);
+      });
+    } else {
+      const msg = `Rating: ${currentRating} Star\nFeedback: ${selectedText}`;
+      window.location.assign(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`);
+    }
+  }
+</script>
+</body>
+</html>
